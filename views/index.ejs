@@ -1,0 +1,11 @@
+<html>
+    <body>
+        <h1>Welcome to MMB</h1>
+        <p>Here are the latest messages:</p>
+        <ul>
+            <% messages.forEach( (message) => { %>
+                <li><p><%= message.text %></p><small>by <%= message.user %></small></li>
+            <% }); %>
+        </ul>
+    </body>
+</html>

@@ -20,10 +20,12 @@ const messages = [
 const app = express();
 app.set('view engine', 'ejs');
 app.set('views', './views');
+app.use(express.urlencoded({ extended: true }));
 
 const PORT = process.env.PORT || 3000;
 
-app.use('/newmessage', newMessageRouter);
+app.use('/new', newMessageRouter);
+
 
 app.get('/', (req, res) => {
     res.render('index', { messages });
@@ -32,3 +34,4 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+export default messages;
